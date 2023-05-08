@@ -13,13 +13,15 @@ if [ $? -ne 0 ]; then
 fi
 
 cmdBase="git for-each-ref --sort=-committerdate refs/heads/"
-if [ $# -eq 0 ]
-then
-    $cmdBase --format='%(HEAD) %(color:yellow)%(refname:short)%(color:reset) %(authoremail) %(color:green)%(committerdate:relative)%(color:reset)' --count=10 | nl
+if [ $# -eq 0 ]; then
+    $cmdBase --format='%(HEAD) %(color:yellow)%(refname:short)%(color:reset) %(authoremail) %(color:green)%(committerdate:relative)%(color:reset)' --count=9 | nl
+    echo "     Q    EXIT"
     read -e -p 'Select a branch: ' -n 1 branch
-    echo
-    if [ ${#branch} -eq 1 ]
-    then
+
+    if [[ $branch =~ ^[qQ] ]]; then
+        echo "Exiting..."
+        exit
+    elif [ ${#branch} -eq 1 ]; then
         branchIdx=$branch
     else
         exit
@@ -27,6 +29,6 @@ then
 else
     branchIdx=$1
 fi
-branch="$($cmdBase --format='%(refname:short)' --count=10 | head -n $branchIdx | tail -1)"
+branch="$($cmdBase --format='%(refname:short)' --count=9 | head -n $branchIdx | tail -1)"
 echo "Checking out $branch"
 git checkout $branch

@@ -29,6 +29,14 @@ cp -r ~/.tmuxinator ~/Dropbox/Sync/profiles/tmuxinator # This line only needed f
 ln -s ~/Dropbox/Sync/profiles/tmuxinator ~/.tmuxinator
 ```
 
+```bash
+# Make sure to install Package Control, Plain Tasks, Pretty Json first
+# Rough guide (changed up some steps for my setup), https://adamdehaven.com/blog/how-to-sync-sublime-text-packages-and-settings-across-multiple-computers-with-dropbox/
+cd ~/Library/Application\ Support/Sublime\ Text\ 3/Packages
+mv User User.bak
+ln -s ~/Dropbox/Sync/profiles/sublimetext/User
+```
+
 ### Potential Issues
 
 ### Notes
