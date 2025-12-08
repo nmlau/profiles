@@ -1,0 +1,18 @@
+{
+	"before_tasks_bullet_margin": 2,
+	"tab_size": 2,
+	"translate_tabs_to_spaces": true,
+	"cancelled_tasks_bullet": "x",
+	"color_scheme": "Packages/PlainTasks/tasks-eighties-colored.hidden-tmTheme",
+	"done_tasks_bullet": "+",
+	"extensions":
+	[
+		"txt",
+	],
+	"fold_buttons": false,
+	"gutter": true,
+	"line_numbers": true,
+	"open_tasks_bullet": "☐",
+	"stats_format": "",
+	"stats_ignore_archive": true
+}

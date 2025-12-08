@@ -20,6 +20,8 @@ ln -s ~/Dropbox/Sync/profiles/tmuxinator ~/.tmuxinator
 ln -s ~/Dropbox/Sync/profiles/tmux.conf ~/.tmux.conf
 ln -s ~/Dropbox/Sync/profiles/vimrc ~/.vimrc
 ln -s ~/Dropbox/Sync/profiles/zshrc ~/.zshrc
+
+ln -sf ~/Dropbox/Sync/profiles/zsh/zsh_history ~/.zsh_history # -f to remove existing file
 ```
 
 ### Setting up new profiles

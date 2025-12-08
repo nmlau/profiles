@@ -3,6 +3,8 @@ export ZSH=$HOME/.oh-my-zsh
 
 alias nt='open -a iTerm ""'
 
+alias inbox='cd ~/Dropbox/Inbox'
+
 # redfin specific
 alias checkstyle='fin lint --fix && fin bazel-test checkstyle && fin bazel-test google_java_format'
 alias format='bazel run //tools/google_java_format -- -r'
@@ -21,6 +23,11 @@ alias grrs='git reset --soft'
 alias grhd='git reset --hard'
 alias gpr='git prune'
 alias gstk='git stash --keep-index -u'
+
+# Example: gfrmmb main
+gfrmmb() {
+  git fetch origin "$1" && git rebase "origin/$1"
+}
 
 # random
 alias updatedns='cd $HOME/code/scripts && ./updatedns-osx'
@@ -93,7 +100,6 @@ plugins=(git)
 
 # User configuration
 
-export PATH=~/bin:/usr/local/bin:~/code/scripts:$PATH
 # export MANPATH="/usr/local/man:$MANPATH"
 
 source $ZSH/oh-my-zsh.sh
@@ -128,12 +134,20 @@ ulimit -n 16000
 
 # Redfin path stuff
 export PATH="/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:$HOME/.bin:$PATH"
-export JAVA_HOME='$SDKMAN_DIR/candidates/java/current'
-# export JAVA_HOME=`/usr/libexec/java_home -v 1.8.0`
+
+# environment variable to to tell your local services where to find the secrets
 export REDFIN_DATA_SECURE=/usr/local/redfin/data/secure
 
+export JAVA_HOME='$SDKMAN_DIR/candidates/java/current'
 export SDKMAN_DIR="$HOME/.sdkman"
+
+# Initialize SDKMAN
 [[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
+
+# SDKMAN toggle aliases
+alias sdkenv_on='sed -i.bak "s/sdkman_auto_env=false/sdkman_auto_env=true/" ~/.sdkman/etc/config && rm -f ~/.sdkman/etc/config.bak && echo "SDKMAN auto_env enabled"'
+alias sdkenv_off='sed -i.bak "s/sdkman_auto_env=true/sdkman_auto_env=false/" ~/.sdkman/etc/config && rm -f ~/.sdkman/etc/config.bak && echo "SDKMAN auto_env disabled"'
+
 
 # https://redfin.atlassian.net/wiki/spaces/EN/pages/754843828/Slower+Connections+and+Timeouts#Corvair-Data-Timeout
 export CORVAIR_DATA_TIMEOUT_MS=300000
@@ -149,6 +163,9 @@ export NVM_DIR="$HOME/.nvm"
 # Redfin Corvair Build Recipes, https://redfin.atlassian.net/wiki/display/BUILD/Corvair+Build+Recipes
 export CORVAIR_CONFIG="$HOME/.corvair-config.json"
 
+# used by js-test-utils for logging in as admin
+export ADMIN_LOGIN_PASSWORD="redfin47"
+
 PATH="$HOME/perl5/bin${PATH:+:${PATH}}"; export PATH;
 PERL5LIB="$HOME/perl5/lib/perl5${PERL5LIB:+:${PERL5LIB}}"; export PERL5LIB;
 PERL_LOCAL_LIB_ROOT="$HOME/perl5${PERL_LOCAL_LIB_ROOT:+:${PERL_LOCAL_LIB_ROOT}}"; export PERL_LOCAL_LIB_ROOT;
@@ -160,10 +177,27 @@ if type foobar &> /dev/null;
 	then eval "$(rbenv init -)"
 fi
 export PATH="$HOME/.rbenv/bin:$PATH"
-export PATH="$HOME/code/scripts:$PATH"
 export PATH="/usr/local/opt/postgresql@9.6/bin:$PATH"
-export PATH="$HOME/Dropbox/Sync/profiles/sublimetext/bin:$PATH"
 
 export EXAMPLE_SERVICE_DB_READER_PASSWORD="sBgR6PDYdSQTCsTyHKm6WUYu"
 export EXAMPLE_SERVICE_DB_WRITER_PASSWORD="fRp6xUB6PPsjd87qhc2xYSpt"
 export PATH="/usr/local/sbin:$PATH"
+
+# Support sublime text shortcut (subl), https://www.sublimetext.com/docs/command_line.html#mac
+export PATH="$HOME/Dropbox/Sync/profiles/sublimetext/bin:$PATH"
+export PATH="/Applications/Sublime Text.app/Contents/SharedSupport/bin:$PATH"
+
+# https://redfin.atlassian.net/wiki/spaces/EN/pages/583675609/Visual+Studio+Code
+# Now you should be able to type the following in Terminal to open a file in VS Code:
+export PATH="$PATH:/Applications/Visual Studio Code.app/Contents/Resources/app/bin"
+
+# https://stackoverflow.com/questions/8304169/how-to-open-a-directory-in-phpstorm-or-intellij-or-any-jetbrains-ide-from-the/41592203#41592203
+# Opening files in intellij through CLI
+export PATH="$PATH:/Applications/IntelliJ IDEA.app/Contents/MacOS"
+
+# --- Homebrew (Intel Mac) ---
+eval "$(/usr/local/bin/brew shellenv)"
+
+export PATH="$HOME/.local/bin:$PATH"
+
+export REDFIN_NPM=$HOME/code/redfin-npm
