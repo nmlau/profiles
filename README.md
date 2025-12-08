@@ -8,25 +8,34 @@
 
 ### Getting Started
 
-Clone to your new box under ~/.profiles and then symlink your profiles to the repo. For example:
+Clone to your new box and symlink your profiles to the repo. For example:
 
 ```bash
-git clone https://github.com/nmlau/profiles.git ~/Dropbox/Sync/profiles
+# Create iCloud shortcut
+ln -s ~/Library/Mobile\ Documents/com~apple~CloudDocs ~/iCloud
 
-ln -s ~/Dropbox/Sync/profiles/bash_profile ~/.bash_profile
-ln -s ~/Dropbox/Sync/profiles/bashrc ~/.bashrc
-ln -s ~/Dropbox/Sync/profiles/emacs ~/.emacs
-ln -s ~/Dropbox/Sync/profiles/tmuxinator ~/.tmuxinator
-ln -s ~/Dropbox/Sync/profiles/tmux.conf ~/.tmux.conf
-ln -s ~/Dropbox/Sync/profiles/vimrc ~/.vimrc
-ln -s ~/Dropbox/Sync/profiles/zshrc ~/.zshrc
+git clone https://github.com/nmlau/profiles.git ~/iCloud/System/Sync/settings/active
+
+ln -s ~/iCloud/System/Sync/settings/active/bash_profile ~/.bash_profile
+ln -s ~/iCloud/System/Sync/settings/active/bashrc ~/.bashrc
+ln -s ~/iCloud/System/Sync/settings/active/emacs ~/.emacs
+ln -s ~/iCloud/System/Sync/settings/active/vimrc ~/.vimrc
+ln -s ~/iCloud/System/Sync/settings/active/zshrc ~/.zshrc
 ```
 
 ### Setting up new profiles
 
 ```bash
-cp -r ~/.tmuxinator ~/Dropbox/Sync/profiles/tmuxinator # This line only needed for initial setup
-ln -s ~/Dropbox/Sync/profiles/tmuxinator ~/.tmuxinator
+cp -r ~/.tmuxinator ~/iCloud/System/Sync/settings/active/tmuxinator # This line only needed for initial setup
+ln -s ~/iCloud/System/Sync/settings/active/tmuxinator ~/.tmuxinator
+```
+
+```bash
+# Make sure to install Package Control, Plain Tasks, Pretty Json first
+# Rough guide (changed up some steps for my setup), https://adamdehaven.com/blog/how-to-sync-sublime-text-packages-and-settings-across-multiple-computers-with-dropbox/
+cd ~/Library/Application\ Support/Sublime\ Text\ 3/Packages
+mv User User.bak
+ln -s ~/iCloud/System/Sync/settings/active/sublimetext/User
 ```
 
 ### Potential Issues
@@ -39,3 +48,4 @@ ln -s ~/Dropbox/Sync/profiles/tmuxinator ~/.tmuxinator
 
 * 06/01/16: Removed lib/key-bindings.zsh, moved custom bindkeys in it to zshrc. This allows ohmyzsh to update and consolidiates setup
 * 06/21/19: Moving to dropbox for easier syncing
+* 12/07/25: Moving from Dropbox to iCloud
