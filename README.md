@@ -26,11 +26,6 @@ ln -s ~/iCloud/System/Sync/settings/active/zshrc ~/.zshrc
 ### Setting up new profiles
 
 ```bash
-cp -r ~/.tmuxinator ~/iCloud/System/Sync/settings/active/tmuxinator # This line only needed for initial setup
-ln -s ~/iCloud/System/Sync/settings/active/tmuxinator ~/.tmuxinator
-```
-
-```bash
 # Make sure to install Package Control, Plain Tasks, Pretty Json first
 # Rough guide (changed up some steps for my setup), https://adamdehaven.com/blog/how-to-sync-sublime-text-packages-and-settings-across-multiple-computers-with-dropbox/
 cd ~/Library/Application\ Support/Sublime\ Text\ 3/Packages
