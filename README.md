@@ -14,13 +14,13 @@ Clone to your new box and symlink your profiles to the repo. For example:
 # Create iCloud shortcut
 ln -s ~/Library/Mobile\ Documents/com~apple~CloudDocs ~/iCloud
 
-git clone https://github.com/nmlau/profiles.git ~/iCloud/System/Sync/settings/active
+git clone https://github.com/nmlau/profiles.git ~/iCloud/System/Sync/settings/active/profiles
 
-ln -s ~/iCloud/System/Sync/settings/active/bash_profile ~/.bash_profile
-ln -s ~/iCloud/System/Sync/settings/active/bashrc ~/.bashrc
-ln -s ~/iCloud/System/Sync/settings/active/emacs ~/.emacs
-ln -s ~/iCloud/System/Sync/settings/active/vimrc ~/.vimrc
-ln -s ~/iCloud/System/Sync/settings/active/zshrc ~/.zshrc
+ln -s ~/iCloud/System/Sync/settings/active/profiles/bash_profile ~/.bash_profile
+ln -s ~/iCloud/System/Sync/settings/active/profiles/bashrc ~/.bashrc
+ln -s ~/iCloud/System/Sync/settings/active/profiles/emacs ~/.emacs
+ln -s ~/iCloud/System/Sync/settings/active/profiles/vimrc ~/.vimrc
+ln -s ~/iCloud/System/Sync/settings/active/profiles/zshrc ~/.zshrc
 ```
 
 ### Setting up new profiles
@@ -30,7 +30,7 @@ ln -s ~/iCloud/System/Sync/settings/active/zshrc ~/.zshrc
 # Rough guide (changed up some steps for my setup), https://adamdehaven.com/blog/how-to-sync-sublime-text-packages-and-settings-across-multiple-computers-with-dropbox/
 cd ~/Library/Application\ Support/Sublime\ Text\ 3/Packages
 mv User User.bak
-ln -s ~/iCloud/System/Sync/settings/active/sublimetext/User
+ln -s ~/iCloud/System/Sync/settings/active/profiles/sublimetext/User
 ```
 
 ### Potential Issues
